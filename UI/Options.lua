@@ -7,8 +7,8 @@ NS.Options = Options
 NS.UI = NS.UI or {}
 
 NS.Coming = {
-    es = { "Perfiles de un clic", "Límite por material", "Filtro del banco" },
-    en = { "One-click profiles", "Limit per material", "Bank filter" },
+    es = { "Filtro en cada bolsa", "Perfiles de un clic", "Límite por material", "Filtro del banco" },
+    en = { "A filter per bag", "One-click profiles", "Limit per material", "Bank filter" },
 }
 
 local ROW = 26
