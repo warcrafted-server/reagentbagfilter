@@ -1,0 +1,50 @@
+## Interface: 16001
+## Title: ReagentBagFilter (dev)
+## Notes: Choose which profession materials your reagent bag keeps: mining, skinning, cloth, herbs and more, right from the bag menu.|n|n|cffffd100Visit our website:|r campfire.techmarc.es
+## Notes-enGB: Choose which profession materials your reagent bag keeps: mining, skinning, cloth, herbs and more, right from the bag menu.|n|n|cffffd100Visit our website:|r campfire.techmarc.es
+## Notes-esES: Elige qué materiales guarda tu bolsa de componentes: minería, peletería, tela, hierbas y más, desde el menú de la bolsa.|n|n|cffffd100Visita nuestra web:|r campfire.techmarc.es
+## Notes-esMX: Elige qué materiales guarda tu bolsa de componentes: minería, peletería, tela, hierbas y más, desde el menú de la bolsa.|n|n|cffffd100Visita nuestra web:|r campfire.techmarc.es
+## Notes-deDE: Choose which profession materials your reagent bag keeps: mining, skinning, cloth, herbs and more, right from the bag menu.|n|n|cffffd100Visit our website:|r campfire.techmarc.es
+## Notes-frFR: Choose which profession materials your reagent bag keeps: mining, skinning, cloth, herbs and more, right from the bag menu.|n|n|cffffd100Visit our website:|r campfire.techmarc.es
+## Notes-itIT: Choose which profession materials your reagent bag keeps: mining, skinning, cloth, herbs and more, right from the bag menu.|n|n|cffffd100Visit our website:|r campfire.techmarc.es
+## Notes-ptBR: Choose which profession materials your reagent bag keeps: mining, skinning, cloth, herbs and more, right from the bag menu.|n|n|cffffd100Visit our website:|r campfire.techmarc.es
+## Notes-ruRU: Choose which profession materials your reagent bag keeps: mining, skinning, cloth, herbs and more, right from the bag menu.|n|n|cffffd100Visit our website:|r campfire.techmarc.es
+## Notes-koKR: Choose which profession materials your reagent bag keeps: mining, skinning, cloth, herbs and more, right from the bag menu.|n|n|cffffd100Visit our website:|r campfire.techmarc.es
+## Notes-zhCN: Choose which profession materials your reagent bag keeps: mining, skinning, cloth, herbs and more, right from the bag menu.|n|n|cffffd100Visit our website:|r campfire.techmarc.es
+## Notes-zhTW: Choose which profession materials your reagent bag keeps: mining, skinning, cloth, herbs and more, right from the bag menu.|n|n|cffffd100Visit our website:|r campfire.techmarc.es
+## Author: WarCrafted
+## Category: Campfire Addons
+## Version: 0.1.0-dev
+## X-Website: https://github.com/warcrafted-server/reagentbagfilter
+## SavedVariables: ReagentBagFilterDB
+## SavedVariablesPerCharacter: ReagentBagFilterCharDB
+## AddonCompartmentFunc: ReagentBagFilter_OnCompartmentClick
+## IconTexture: Interface/AddOns/ReagentBagFilterDev/Media/Icon
+Locales/Locale.lua
+Locales/enUS.lua
+Locales/esES.lua
+Locales/deDE.lua
+Locales/frFR.lua
+Locales/itIT.lua
+Locales/ptBR.lua
+Locales/ruRU.lua
+Locales/koKR.lua
+Locales/zhCN.lua
+Locales/zhTW.lua
+Core/Compat.lua
+Core/Log.lua
+Core/Events.lua
+Core/Settings.lua
+Core/Modules.lua
+Core/State.lua
+Core/Diag.lua
+Core/Updates.lua
+Core/Init.lua
+UI/Theme.lua
+UI/Widgets.lua
+UI/Main.lua
+UI/ListDetail.lua
+UI/HomeTab.lua
+UI/AboutTab.lua
+UI/SettingsPanel.lua
+UI/MinimapButton.lua
