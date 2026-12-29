@@ -1,54 +1,56 @@
 #!/usr/bin/env python3
-"""Genera un icono provisional con las iniciales del addon, en el estilo de la interfaz (madera oscura y filete dorado).
+"""Icono de ReagentBagFilter: una bolsa de materiales con un embudo de filtro, en madera oscura y filete dorado.
 
 Crea docs/img/logo.png (400x400, para CurseForge) y Media/Icon.tga y Media/MinimapIcon.tga (64x64, para el juego).
-Es un punto de partida para poder hacer la primera subida: sustitúyelo por el icono definitivo cuando lo haya.
 Herramienta de desarrollo: necesita Pillow.
 """
 from pathlib import Path
-import re
 
-from PIL import Image, ImageDraw, ImageFilter, ImageFont
+from PIL import Image, ImageDraw, ImageFilter
 
 ROOT = Path(__file__).resolve().parents[1]
-NOMBRE = next(p.stem for p in sorted(ROOT.glob("*.toc")) if not p.stem.endswith("Dev"))
 S = 4  # supermuestreo sobre un lienzo lógico de 400
-FUENTES = (
-    "/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf",
-    "C:/Windows/Fonts/georgiab.ttf",
-    "C:/Windows/Fonts/timesbd.ttf",
-    "/System/Library/Fonts/Supplemental/Georgia Bold.ttf",
-)
+ORO, ORO_OSCURO = (222, 176, 72, 255), (120, 88, 36, 255)
+CUERO, CUERO_LUZ, BORDE = (139, 94, 52, 255), (176, 124, 70, 255), (48, 30, 14, 255)
 
 
-def iniciales(nombre):
-    letras = re.findall(r"[A-Z][a-z0-9]*", nombre)
-    return "".join(parte[0] for parte in letras[:2]) or nombre[:2].upper()
+def e(*valores):
+    return [v * S for v in valores]
 
 
-def fuente(tamano):
-    for ruta in FUENTES:
-        if Path(ruta).is_file():
-            return ImageFont.truetype(ruta, tamano)
-    return ImageFont.load_default(tamano)
+def puntos(*pares):
+    return [(x * S, y * S) for x, y in pares]
 
 
 def dibujar():
     lado = 400 * S
     imagen = Image.new("RGBA", (lado, lado), (0, 0, 0, 0))
-    pintor = ImageDraw.Draw(imagen)
-    pintor.rounded_rectangle((0, 0, lado - 1, lado - 1), radius=70 * S, fill=(26, 19, 13, 255))
-    pintor.rounded_rectangle((14 * S, 14 * S, lado - 14 * S, lado - 14 * S), radius=58 * S, outline=(158, 122, 51, 255), width=6 * S)
-    pintor.rounded_rectangle((30 * S, 30 * S, lado - 30 * S, lado - 30 * S), radius=44 * S, outline=(84, 64, 33, 255), width=2 * S)
-    texto = iniciales(NOMBRE)
-    letra = fuente(190 * S if len(texto) == 1 else 150 * S)
-    caja = pintor.textbbox((0, 0), texto, font=letra)
-    x = (lado - (caja[2] - caja[0])) / 2 - caja[0]
-    y = (lado - (caja[3] - caja[1])) / 2 - caja[1]
+    p = ImageDraw.Draw(imagen)
+    p.rounded_rectangle((0, 0, lado - 1, lado - 1), radius=70 * S, fill=(26, 19, 13, 255))
+
     brillo = Image.new("RGBA", imagen.size, (0, 0, 0, 0))
-    ImageDraw.Draw(brillo).text((x, y), texto, font=letra, fill=(255, 209, 0, 150))
-    imagen.alpha_composite(brillo.filter(ImageFilter.GaussianBlur(14 * S)))
-    pintor.text((x, y), texto, font=letra, fill=(255, 209, 0, 255))
+    ImageDraw.Draw(brillo).ellipse(e(70, 90, 330, 350), fill=(255, 190, 60, 110))
+    imagen.alpha_composite(brillo.filter(ImageFilter.GaussianBlur(34 * S)))
+
+    p.rounded_rectangle(e(14, 14, 386, 386), radius=58 * S, outline=ORO, width=8 * S)
+    p.rounded_rectangle(e(32, 32, 368, 368), radius=42 * S, outline=ORO_OSCURO, width=3 * S)
+
+    # Materiales asomando: un cristal, una hoja y un lingote.
+    p.polygon(puntos((146, 62), (176, 92), (162, 150), (128, 150), (118, 96)), fill=(92, 170, 235, 255), outline=BORDE, width=5 * S)
+    p.polygon(puntos((146, 62), (148, 150), (128, 150), (118, 96)), fill=(160, 214, 255, 255), outline=BORDE, width=5 * S)
+    p.ellipse(e(188, 56, 246, 160), fill=(98, 170, 68, 255), outline=BORDE, width=5 * S)
+    p.line(puntos((216, 72), (216, 156)), fill=(196, 232, 150, 255), width=5 * S)
+    p.polygon(puntos((240, 112), (288, 96), (300, 152), (246, 158)), fill=(212, 120, 64, 255), outline=BORDE, width=5 * S)
+
+    # La bolsa: cuerpo, cuello fruncido y cordón.
+    p.ellipse(e(76, 150, 324, 358), fill=CUERO, outline=BORDE, width=8 * S)
+    p.ellipse(e(100, 168, 190, 280), fill=CUERO_LUZ)
+    p.polygon(puntos((112, 128), (288, 128), (262, 188), (138, 188)), fill=CUERO, outline=BORDE, width=8 * S)
+    p.rounded_rectangle(e(122, 168, 278, 196), radius=14 * S, fill=ORO, outline=BORDE, width=5 * S)
+
+    # El embudo del filtro.
+    p.polygon(puntos((136, 222), (264, 222), (217, 276), (217, 322), (183, 306), (183, 276)), fill=(255, 214, 92, 255),
+              outline=BORDE, width=8 * S)
     return imagen.resize((400, 400), Image.LANCZOS)
 
 
@@ -60,7 +62,7 @@ def main():
     pequeno = logo.resize((64, 64), Image.LANCZOS)
     pequeno.save(ROOT / "Media" / "Icon.tga")
     pequeno.save(ROOT / "Media" / "MinimapIcon.tga")
-    print(f"Iconos de {NOMBRE} generados con las iniciales «{iniciales(NOMBRE)}»")
+    print("Iconos de ReagentBagFilter generados")
     return 0
 
 

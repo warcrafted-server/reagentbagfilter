@@ -4,11 +4,17 @@ Una sección por versión. Márcala cuando se haya probado en el juego y anota e
 
 ## 0.1.0
 
-Pendiente de comprobar.
+Pendiente de comprobar. Con una bolsa de componentes equipada y LuaGuard activo.
 
-- [ ] `/rbf` abre y cierra la ventana; el botón del minimapa hace lo mismo y se puede arrastrar.
-- [ ] Las dos pestañas de ejemplo se ven bien y la ventana se arrastra por la barra de título.
-- [ ] El engranaje abre los ajustes; escala, botón del minimapa e idioma funcionan y «Recolocar» devuelve todo a su sitio.
-- [ ] Al cambiar de idioma se traducen la ventana y los ajustes sin recargar.
-- [ ] En combate no se abre nada nuevo; al salir de combate sí.
-- [ ] `/rbf diag` y `/reload` guardan el diagnóstico sin errores.
+- [ ] El retrato de la bolsa de componentes abre su menú de siempre y, debajo, el de ReagentBagFilter. Las otras bolsas no cambian.
+- [ ] Recién instalado no se mueve nada.
+- [ ] Al desmarcar un tipo de material, sale de la bolsa de componentes y se apila con lo que hay fuera; al volver a marcarlo, entra.
+- [ ] Saqueo fuera de combate: un material desmarcado que caiga en la bolsa sale solo.
+- [ ] Saqueo en combate: no se mueve nada hasta salir; luego sí.
+- [ ] Con las bolsas llenas y «Ordenar ahora», avisa de que no hay sitio y no insiste.
+- [ ] Opciones → Excepciones: arrastrar un objeto, Mayús + clic en otro, quitarlos con la X.
+- [ ] «Guardar siempre» y «No guardar nunca» mandan sobre el tipo de material.
+- [ ] «Limpiar bolsas no la toca» coincide con la casilla del juego en el menú de la bolsa.
+- [ ] Botón del minimapa: clic izquierdo, menú; derecho, opciones; se arrastra.
+- [ ] «Acerca de» abre la ventana con la web y «Lo que viene».
+- [ ] Mientras arrastras un objeto, el addon no toca las bolsas.

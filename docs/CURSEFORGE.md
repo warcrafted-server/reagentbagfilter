@@ -1,96 +1,45 @@
 # Ficha de CurseForge: ReagentBagFilter
 
-Todo lo que hay que rellenar en CurseForge, listo para copiar. Se actualiza en cada versión que cambie algo visible (ver «Cada publicación»). Sustituye los textos entre `<…>` antes de publicar.
+Todo lo que hay que rellenar en CurseForge, listo para copiar.
 
 ## 1. Datos del proyecto
 
 | Campo | Valor |
 |---|---|
-| Nombre | `ReagentBagFilter` |
+| Nombre | `ReagentBagFilter – Auto Sort Profession Materials` |
 | Juego / tipo | World of Warcraft → Addons |
-| Categorías | <las más cercanas que ofrezca el formulario; los nombres exactos pueden variar> |
-| Versión de juego | WoW Forever (Interface 16001); en CurseForge, la versión de Classic que ofrezca |
-| Logo | `docs/img/logo.png` (400×400). Debe tener un motivo relacionado con el nombre, no solo iniciales |
-| Licencia | «Other» → WNCL-1.0 (texto en `LICENSE`; si pide enlace: `https://github.com/warcrafted-server/reagentbagfilter/blob/master/LICENSE`) |
-| Enlace al código | `https://github.com/warcrafted-server/reagentbagfilter` |
-| Enlace de incidencias | `https://github.com/warcrafted-server/reagentbagfilter/issues` |
-| Project ID | pendiente: se ve en la ficha tras crear el proyecto; va en `## X-Curse-Project-ID` del `.toc` |
+| Categorías | «Bags & Inventory» y «Professions», o las más cercanas que ofrezca el formulario |
+| Versión de juego | WoW Forever (Interface 16001) |
+| Logo | `docs/img/logo.png` (400×400) |
+| Licencia | «Other» → WNCL-1.0 (`https://github.com/warcrafted-server/reagentbagfilter/blob/master/LICENSE`) |
+| Wiki | `https://campfire.techmarc.es/reagentbagfilter` (cuando la página esté en la web) |
+| Source | `https://github.com/warcrafted-server/reagentbagfilter` |
+| Issues | las del propio CurseForge |
+| Website (Social links) | `https://campfire.techmarc.es` |
+| Donaciones | `https://buymeacoffee.com/campfireaddons` |
+| Project ID | pendiente: va en `## X-Curse-Project-ID` del `.toc` |
 
-## 2. Resumen (Summary, máx. 250 caracteres)
-
-Inglés (la ficha de CurseForge es en inglés; no tiene campo por idioma):
+## 2. Resumen (Summary)
 
 ```
 Choose which profession materials your reagent bag keeps: mining, skinning, cloth, herbs and more, right from the bag menu.
 ```
 
-Español (README y GitHub):
+## 3. Descripción
 
-```
-Elige qué materiales guarda tu bolsa de componentes: minería, peletería, tela, hierbas y más, desde el menú de la bolsa.
-```
+En [CURSEFORGE_DESCRIPCION.md](CURSEFORGE_DESCRIPCION.md): se copia y se pega entera.
 
-Si el texto pasa de 250 caracteres, escribe aquí una versión más corta para CurseForge.
+## 4. Imágenes
 
-## 3. Descripción general (pegar en CurseForge, formato Markdown/HTML)
+Capturas que tiene que hacer el usuario en el juego:
 
-Inglés primero y español debajo. Actualízala cada vez que cambie la funcionalidad.
+| Archivo | Qué se ve |
+|---|---|
+| `docs/img/reagentbagfilter-0.1.0-menu.png` | La bolsa de componentes con el menú y la lista de materiales abierta (principal) |
+| `docs/img/reagentbagfilter-0.1.0-excepciones.png` | Opciones → Excepciones con algún objeto en cada columna |
+| `docs/img/reagentbagfilter-0.1.0-opciones.png` | Opciones → General |
 
-```markdown
-# ReagentBagFilter
-
-<one-line pitch in English>
-
-Exclusive to **WoW Forever**. Type `/rbf` to open it.
-
-## Features
-
-- <feature 1>
-- <feature 2>
-
-## Commands
-
-`/rbf` <what it does>
-
-## Notes
-
-- <limits, where data is saved, known issues>
-
-## Links
-
-- Source code and issues: https://github.com/warcrafted-server/reagentbagfilter
-- License: WNCL-1.0 (WarCrafted Non-Commercial License)
-
----
-
-# ReagentBagFilter (español)
-
-<frase de presentación en español>
-
-Exclusivo para **WoW Forever**. Escribe `/rbf` para abrirlo.
-
-## Características
-
-- <característica 1>
-- <característica 2>
-
-## Comandos
-
-`/rbf` <qué hace>
-
-## Notas
-
-- <límites, dónde se guardan los datos, problemas conocidos>
-
-## Enlaces
-
-- Código e incidencias: https://github.com/warcrafted-server/reagentbagfilter
-- Licencia: WNCL-1.0 (WarCrafted Non-Commercial License)
-```
-
-## 4. Imágenes (galería del proyecto)
-
-CurseForge acepta capturas en la pestaña **Images**. Las hace el usuario en el juego y se nombran `docs/img/<nombre>-X.Y.Z-<tema>.png` (no se inventan). Al menos 3-4: la ventana principal, la función estrella, los ajustes y, si hay, el botón del minimapa. La primera sube como imagen principal. Al cambiar de versión, sustituye solo las que ya no se parezcan a la interfaz. Pie de cada imagen en inglés.
+Con ellas se hacen las láminas de 1280×720 (`herramientas/laminas.py` de `addons-web`).
 
 ## 5. Primera subida paso a paso (solo una vez)
 
@@ -115,9 +64,10 @@ CurseForge acepta capturas en la pestaña **Images**. Las hace el usuario en el 
 
 | Elemento | Estado |
 |---|---|
-| Nombre, resumen, descripción, categorías, licencia | por redactar (§1-§3) |
-| Logo | provisional (iniciales): sustituir por uno con motivo |
-| Capturas | pendientes (las hace el usuario) |
+| Nombre, resumen, descripción, categorías, licencia | redactados; el nombre no se ha comprobado en CurseForge |
+| Logo | hecho, pendiente de que lo apruebe el usuario |
+| Capturas y láminas | pendientes |
+| Página en la web | pendiente |
 | Project ID | pendiente (hay que crear el proyecto) |
 | `CF_API_KEY` | pendiente (secreto de GitHub, lo crea el usuario) |
 | Remoto de GitHub y primer push | pendiente (necesita aprobación) |
