@@ -21,5 +21,8 @@ read_globals = {
     "GetLocale", "GetBuildInfo", "GetTime", "time", "debugstack", "issecretvalue",
     "UnitName", "UnitLevel", "UnitClass", "LOCALIZED_CLASS_NAMES_MALE",
     "PanelTemplates_SetTab", "PanelTemplates_SetNumTabs", "PanelTemplates_TabResize",
-    "ButtonFrameTemplate_HideButtonBar", "ScrollUtil",
+    -- Bolsas, menús y opciones
+    "C_Container", "C_Item", "GetItemInfo", "GetItemInfoInstant", "GetItemSubClassInfo", "GetCursorInfo", "ClearCursor",
+    "Menu", "MenuUtil", "MenuResponse", "Settings", "CreateSettingsButtonInitializer", "hooksecurefunc",
+    "HandleModifiedItemClick", "IsShiftKeyDown", "IsControlKeyDown", "IsMetaKeyDown", "ChatFrameUtil", "StackSplitFrame", "Uniframe",
 }

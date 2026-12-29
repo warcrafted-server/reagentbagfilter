@@ -7,8 +7,25 @@ local ICON = "Interface\\AddOns\\" .. ADDON .. "\\Media\\MinimapIcon"
 local button
 
 NS.Settings:Define({ key = "general.minimap", type = "toggle", default = true, section = "general", label = "MINIMAP", order = 2 })
-NS.Settings:Define({ key = "general.updates", type = "toggle", default = true, section = "general", text = NS.Updates.Option, order = 3.5,
-    apply = NS.Updates.SetEnabled })
+
+-- Si Uniframe tiene recogido el botón, su opción y esta son la misma. nil: no lo tiene.
+local function inUniframe(show)
+    local ask = type(Uniframe) == "table" and Uniframe.MinimapButton
+    if not ask then return nil end
+    return ask(button, show)
+end
+
+function NS.MinimapShown()
+    local kept = inUniframe()
+    if kept ~= nil then return kept end
+    return NS.Settings:Get("general.minimap")
+end
+
+function NS.SetMinimapShown(value)
+    if inUniframe(value) == nil then NS.Settings:Set("general.minimap", value) end
+end
+
+function NS.UpdateButton() return button end
 
 local inCombat = NS.InCombat
 
@@ -32,27 +49,11 @@ local function position()
     button:SetPoint("CENTER", Minimap, "CENTER", math.cos(angle) * radius, math.sin(angle) * radius)
 end
 
-local function help()
-    local command = SlashCmdList and SlashCmdList.REAGENTBAGFILTER
-    if type(command) == "function" then
-        command("help")
-    end
-end
-
-local function click(mouseButton)
-    if inCombat() then
-        return
-    end
+local function click(owner, mouseButton)
     if mouseButton == "RightButton" then
-        if type(NS.UI.OpenSettings) == "function" then
-            NS.UI.OpenSettings()
-        else
-            help()
-        end
-    elseif type(NS.UI.Toggle) == "function" then
-        NS.UI.Toggle()
+        NS.Options:Open()
     else
-        help()
+        NS.Menu.Open(owner)
     end
 end
 
@@ -61,7 +62,7 @@ local function tooltip(owner)
         return
     end
     GameTooltip:SetOwner(owner, "ANCHOR_LEFT")
-    GameTooltip:AddLine(ADDON, 1, 0.82, 0, true)
+    GameTooltip:AddLine("ReagentBagFilter", 1, 0.82, 0, true)
     GameTooltip:AddLine(string.format(NS.L.STATUS_VERSION, NS.version or "?"), 0.8, 0.8, 0.8, true)
     GameTooltip:AddLine(NS.L.MINIMAP_LEFT, 0.6, 0.8, 1, true)
     GameTooltip:AddLine(NS.L.MINIMAP_RIGHT, 0.6, 0.8, 1, true)
@@ -95,7 +96,7 @@ local function createButton()
     if not Minimap or type(CreateFrame) ~= "function" then
         return
     end
-    button = CreateFrame("Button", nil, Minimap)
+    button = CreateFrame("Button", "ReagentBagFilterMinimapButton", Minimap)
     button:SetSize(31, 31)
     button:SetFrameStrata("MEDIUM")
     button:SetFrameLevel(8)
@@ -124,8 +125,8 @@ local function createButton()
             GameTooltip:Hide()
         end
     end)
-    button:SetScript("OnClick", NS.Log:Wrap("Minimap:Click", function(_, mouseButton)
-        click(mouseButton)
+    button:SetScript("OnClick", NS.Log:Wrap("Minimap:Click", function(self, mouseButton)
+        click(self, mouseButton)
     end))
     button:SetScript("OnDragStart", function(self)
         if not inCombat() then

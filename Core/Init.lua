@@ -15,7 +15,6 @@ local function help() say(L.HELP) end
 -- Devuelve ventana, botón del minimapa y lo que el addon registre en NS.ResetHooks a su sitio.
 function NS.ResetAll()
     if NS.MinimapButton then NS.MinimapButton:Reset() end
-    if NS.UI.Main then NS.UI.Main:ResetPosition() end
     for _, hook in ipairs(NS.ResetHooks) do pcall(hook) end
 end
 
@@ -23,7 +22,11 @@ local function command(input)
     local words = {}
     for word in tostring(input or ""):gmatch("%S+") do words[#words + 1] = string.lower(word) end
     local action = words[1]
-    if action == "version" then
+    if action == "sort" then NS.Mover:Sort()
+    elseif action == "toggle" then
+        NS.Filter.SetEnabled(not NS.Filter.IsEnabled())
+        say(NS.Filter.IsEnabled() and L.FILTER_ON or L.FILTER_OFF)
+    elseif action == "version" then
         local build = "unknown"
         if type(GetBuildInfo) == "function" then local _, currentBuild = GetBuildInfo(); build = currentBuild or build end
         say(string.format(L.VERSION, NS.version or "unknown", build))
@@ -36,8 +39,8 @@ local function command(input)
         else help() end
     elseif action == "diag" then NS.Diag:Run(); say(L.DIAG_SAVED)
     elseif action == "minimap" then
-        local visible = not NS.Settings:Get("general.minimap")
-        NS.Settings:Set("general.minimap", visible)
+        NS.SetMinimapShown(not NS.MinimapShown())
+        local visible = NS.MinimapShown()
         say(visible and L.MINIMAP_ON or L.MINIMAP_OFF)
     elseif action == "reset" then
         NS.ResetAll()
@@ -52,7 +55,6 @@ SlashCmdList = SlashCmdList or {}
 SlashCmdList.REAGENTBAGFILTER = NS.Log:Wrap("Commands", command)
 
 ReagentBagFilter_OnCompartmentClick = function()
-    if NS.InCombat() then return end
     if type(NS.UI) == "table" and type(NS.UI.Toggle) == "function" then
         NS.UI.Toggle()
     else

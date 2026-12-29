@@ -4,14 +4,14 @@
 ## Notes-enGB: Choose which profession materials your reagent bag keeps: mining, skinning, cloth, herbs and more, right from the bag menu.|n|n|cffffd100Visit our website:|r campfire.techmarc.es
 ## Notes-esES: Elige qué materiales guarda tu bolsa de componentes: minería, peletería, tela, hierbas y más, desde el menú de la bolsa.|n|n|cffffd100Visita nuestra web:|r campfire.techmarc.es
 ## Notes-esMX: Elige qué materiales guarda tu bolsa de componentes: minería, peletería, tela, hierbas y más, desde el menú de la bolsa.|n|n|cffffd100Visita nuestra web:|r campfire.techmarc.es
-## Notes-deDE: Choose which profession materials your reagent bag keeps: mining, skinning, cloth, herbs and more, right from the bag menu.|n|n|cffffd100Visit our website:|r campfire.techmarc.es
-## Notes-frFR: Choose which profession materials your reagent bag keeps: mining, skinning, cloth, herbs and more, right from the bag menu.|n|n|cffffd100Visit our website:|r campfire.techmarc.es
-## Notes-itIT: Choose which profession materials your reagent bag keeps: mining, skinning, cloth, herbs and more, right from the bag menu.|n|n|cffffd100Visit our website:|r campfire.techmarc.es
-## Notes-ptBR: Choose which profession materials your reagent bag keeps: mining, skinning, cloth, herbs and more, right from the bag menu.|n|n|cffffd100Visit our website:|r campfire.techmarc.es
-## Notes-ruRU: Choose which profession materials your reagent bag keeps: mining, skinning, cloth, herbs and more, right from the bag menu.|n|n|cffffd100Visit our website:|r campfire.techmarc.es
-## Notes-koKR: Choose which profession materials your reagent bag keeps: mining, skinning, cloth, herbs and more, right from the bag menu.|n|n|cffffd100Visit our website:|r campfire.techmarc.es
-## Notes-zhCN: Choose which profession materials your reagent bag keeps: mining, skinning, cloth, herbs and more, right from the bag menu.|n|n|cffffd100Visit our website:|r campfire.techmarc.es
-## Notes-zhTW: Choose which profession materials your reagent bag keeps: mining, skinning, cloth, herbs and more, right from the bag menu.|n|n|cffffd100Visit our website:|r campfire.techmarc.es
+## Notes-deDE: Wähle, welche Berufsmaterialien deine Reagenzientasche behält: Erz, Leder, Stoff, Kräuter und mehr, direkt im Taschenmenü.|n|n|cffffd100Besuche unsere Webseite:|r campfire.techmarc.es
+## Notes-frFR: Choisissez les matériaux de métier que garde votre sac de composants : minerais, cuir, tissu, herbes et plus, depuis le menu du sac.|n|n|cffffd100Visitez notre site :|r campfire.techmarc.es
+## Notes-itIT: Scegli quali materiali delle professioni tiene la borsa dei reagenti: minerali, pelli, stoffa, erbe e altro, dal menu della borsa.|n|n|cffffd100Visita il nostro sito:|r campfire.techmarc.es
+## Notes-ptBR: Escolha quais materiais de profissão a bolsa de reagentes guarda: minério, couro, tecido, ervas e mais, pelo menu da bolsa.|n|n|cffffd100Visite nosso site:|r campfire.techmarc.es
+## Notes-ruRU: Выберите, какие материалы профессий хранить в сумке для реагентов: руду, кожу, ткань, травы и другое, прямо из меню сумки.|n|n|cffffd100Наш сайт:|r campfire.techmarc.es
+## Notes-koKR: 재료 가방에 보관할 전문 기술 재료를 가방 메뉴에서 고르세요: 광석, 가죽, 옷감, 약초 등.|n|n|cffffd100웹사이트:|r campfire.techmarc.es
+## Notes-zhCN: 直接在背包菜单中选择材料包保留哪些专业材料：矿石、皮革、布料、草药等。|n|n|cffffd100访问我们的网站：|r campfire.techmarc.es
+## Notes-zhTW: 直接在背包選單中選擇材料包保留哪些專業材料：礦石、皮革、布料、草藥等。|n|n|cffffd100造訪我們的網站：|r campfire.techmarc.es
 ## Author: WarCrafted
 ## Category: Campfire Addons
 ## Version: 0.1.0-dev
@@ -40,11 +40,9 @@ Core/State.lua
 Core/Diag.lua
 Core/Updates.lua
 Core/Init.lua
-UI/Theme.lua
-UI/Widgets.lua
-UI/Main.lua
-UI/ListDetail.lua
-UI/HomeTab.lua
-UI/AboutTab.lua
-UI/SettingsPanel.lua
+Core/Filter.lua
+Core/Mover.lua
+UI/Web.lua
+UI/Menu.lua
+UI/Options.lua
 UI/MinimapButton.lua

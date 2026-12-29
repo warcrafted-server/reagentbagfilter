@@ -154,6 +154,12 @@ C_AddOns = { IsAddOnLoaded = function() return false end }
 C_QuestLog = {}
 C_Timer = { queue = {} }
 function C_Timer.After(seconds, fn) C_Timer.queue[#C_Timer.queue + 1] = { seconds = seconds, fn = fn } end
+function C_Timer.NewTimer(seconds, fn)
+    local timer = {}
+    function timer:Cancel() self.cancelled = true end
+    C_Timer.After(seconds, function() if not timer.cancelled then fn() end end)
+    return timer
+end
 SLASH_OTHER1 = "/rbf"
 function UnitExists() return false end
 function UnitCanAttack() return false end
