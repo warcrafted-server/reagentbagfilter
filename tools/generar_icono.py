@@ -1,70 +1,101 @@
 #!/usr/bin/env python3
-"""Icono de ReagentBagFilter: una bolsa de materiales con un embudo de filtro, en madera oscura y filete dorado.
+"""Recorta el fondo magenta de tools/arte/icono.jpeg y genera los iconos del juego (128x128).
 
-Crea docs/img/logo.png (400x400, para CurseForge) y Media/Icon.tga y Media/MinimapIcon.tga (64x64, para el juego).
-Herramienta de desarrollo: necesita Pillow.
+Crea Media/Icon.tga y Media/MinimapIcon.tga, y docs/img/logo.png (400x400, para CurseForge) con el
+fondo oscuro y el filete dorado. No toca el original. Herramienta de desarrollo: necesita Pillow y NumPy.
 """
+import struct
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageFilter
+import numpy as np
+from PIL import Image, ImageFilter
 
 ROOT = Path(__file__).resolve().parents[1]
-S = 4  # supermuestreo sobre un lienzo lógico de 400
-ORO, ORO_OSCURO = (222, 176, 72, 255), (120, 88, 36, 255)
-CUERO, CUERO_LUZ, BORDE = (139, 94, 52, 255), (176, 124, 70, 255), (48, 30, 14, 255)
+LADO, MARGEN = 128, 3
 
 
-def e(*valores):
-    return [v * S for v in valores]
+def recortar(ruta):
+    rgb = np.asarray(Image.open(ruta).convert("RGB"), dtype=np.float32)
+    r, g, b = rgb[..., 0], rgb[..., 1], rgb[..., 2]
+    magenta = np.minimum(r, b) - g
+    alfa = np.clip((110 - magenta) / 80, 0, 1)
+    # En los bordes queda tinte del fondo: se limita rojo y azul al nivel del verde más un margen.
+    borde = magenta > 30
+    r2 = np.where(borde, np.minimum(r, g + 30), r)
+    b2 = np.where(borde, np.minimum(b, g + 30), b)
+    return np.dstack([r2, g, b2, alfa * 255])
 
 
-def puntos(*pares):
-    return [(x * S, y * S) for x, y in pares]
+def reducir(datos, lado_final=LADO, margen=MARGEN):
+    alfa = datos[..., 3:] / 255
+    caja = np.argwhere(datos[..., 3] > 40)
+    (y0, x0), (y1, x1) = caja.min(0), caja.max(0) + 1
+    # Con el color premultiplicado, los píxeles transparentes no tiñen el contorno al reducir.
+    pre = np.dstack([datos[..., :3] * alfa, datos[..., 3]])[y0:y1, x0:x1]
+    lado = max(pre.shape[:2])
+    lienzo = np.zeros((lado, lado, 4), np.float32)
+    y, x = (lado - pre.shape[0]) // 2, (lado - pre.shape[1]) // 2
+    lienzo[y:y + pre.shape[0], x:x + pre.shape[1]] = pre
+    util = lado_final - 2 * margen
+    canales = [np.asarray(Image.fromarray(lienzo[..., i]).resize((util, util), Image.BOX)) for i in range(4)]
+    out = np.zeros((lado_final, lado_final, 4), np.float32)
+    out[margen:-margen, margen:-margen] = np.dstack(canales)
+    a = out[..., 3:]
+    color = np.where(a > 0, out[..., :3] / np.maximum(a / 255, 1e-6), 0)
+    opaco = a[..., 0] > 8
+    # Se extiende el color del contorno a lo transparente para que el filtrado no deje halo.
+    for _ in range(4):
+        suma = np.zeros_like(color)
+        n = np.zeros(opaco.shape, np.float32)
+        for dy, dx in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            vecino = np.roll(opaco, (dy, dx), (0, 1))
+            suma += np.roll(color, (dy, dx), (0, 1)) * vecino[..., None]
+            n += vecino
+        nuevos = ~opaco & (n > 0)
+        color[nuevos] = suma[nuevos] / n[nuevos][..., None]
+        opaco = opaco | nuevos
+    return Image.fromarray(np.clip(np.dstack([color, a]), 0, 255).astype(np.uint8), "RGBA")
 
 
-def dibujar():
-    lado = 400 * S
-    imagen = Image.new("RGBA", (lado, lado), (0, 0, 0, 0))
-    p = ImageDraw.Draw(imagen)
-    p.rounded_rectangle((0, 0, lado - 1, lado - 1), radius=70 * S, fill=(26, 19, 13, 255))
+def guardar_tga(imagen, destino):
+    cabecera = struct.pack("<BBBHHBHHHHBB", 0, 0, 2, 0, 0, 0, 0, 0, LADO, LADO, 32, 0x08)
+    r, g, b, a = imagen.split()
+    destino.parent.mkdir(parents=True, exist_ok=True)
+    destino.write_bytes(cabecera + Image.merge("RGBA", (b, g, r, a)).transpose(Image.FLIP_TOP_BOTTOM).tobytes())
 
-    brillo = Image.new("RGBA", imagen.size, (0, 0, 0, 0))
-    ImageDraw.Draw(brillo).ellipse(e(70, 90, 330, 350), fill=(255, 190, 60, 110))
-    imagen.alpha_composite(brillo.filter(ImageFilter.GaussianBlur(34 * S)))
 
-    p.rounded_rectangle(e(14, 14, 386, 386), radius=58 * S, outline=ORO, width=8 * S)
-    p.rounded_rectangle(e(32, 32, 368, 368), radius=42 * S, outline=ORO_OSCURO, width=3 * S)
+def logo(datos, lado=400, filete=6):
+    y, x = np.mgrid[0:lado, 0:lado].astype(np.float32)
+    # Fondo: pardo más claro en el centro y casi negro en los bordes.
+    d = np.clip(np.hypot(x - lado / 2, y - lado / 2) / (lado * 0.52), 0, 1)[..., None]
+    fondo = (1 - d) * (94, 68, 30) + d * (42, 33, 19)
+    # Filete: degradado dorado en diagonal.
+    t = (x + y) / (2 * lado - 2)
+    paradas = (0, 0.125, 0.25, 0.31, 0.375, 0.5, 0.625, 0.75, 0.87, 1)
+    colores = ((242, 206, 121), (200, 159, 84), (155, 109, 45), (143, 95, 34), (166, 118, 47),
+               (210, 162, 72), (173, 126, 52), (124, 79, 26), (181, 138, 68), (233, 192, 106))
+    oro = np.dstack([np.interp(t, paradas, [c[i] for c in colores]) for i in range(3)])
+    borde = (np.minimum(np.minimum(x, y), lado - 1 - np.maximum(x, y)) < filete)[..., None]
+    lienzo = Image.fromarray(np.where(borde, oro, fondo).astype(np.uint8), "RGB").convert("RGBA")
 
-    # Materiales asomando: un cristal, una hoja y un lingote.
-    p.polygon(puntos((146, 62), (176, 92), (162, 150), (128, 150), (118, 96)), fill=(92, 170, 235, 255), outline=BORDE, width=5 * S)
-    p.polygon(puntos((146, 62), (148, 150), (128, 150), (118, 96)), fill=(160, 214, 255, 255), outline=BORDE, width=5 * S)
-    p.ellipse(e(188, 56, 246, 160), fill=(98, 170, 68, 255), outline=BORDE, width=5 * S)
-    p.line(puntos((216, 72), (216, 156)), fill=(196, 232, 150, 255), width=5 * S)
-    p.polygon(puntos((240, 112), (288, 96), (300, 152), (246, 158)), fill=(212, 120, 64, 255), outline=BORDE, width=5 * S)
-
-    # La bolsa: cuerpo, cuello fruncido y cordón.
-    p.ellipse(e(76, 150, 324, 358), fill=CUERO, outline=BORDE, width=8 * S)
-    p.ellipse(e(100, 168, 190, 280), fill=CUERO_LUZ)
-    p.polygon(puntos((112, 128), (288, 128), (262, 188), (138, 188)), fill=CUERO, outline=BORDE, width=8 * S)
-    p.rounded_rectangle(e(122, 168, 278, 196), radius=14 * S, fill=ORO, outline=BORDE, width=5 * S)
-
-    # El embudo del filtro.
-    p.polygon(puntos((136, 222), (264, 222), (217, 276), (217, 322), (183, 306), (183, 276)), fill=(255, 214, 92, 255),
-              outline=BORDE, width=8 * S)
-    return imagen.resize((400, 400), Image.LANCZOS)
+    objeto = reducir(datos, lado, 24)
+    sombra = Image.new("RGBA", lienzo.size, (0, 0, 0, 0))
+    sombra.paste((0, 0, 0, 170), (0, 8), objeto.getchannel("A"))
+    lienzo.alpha_composite(sombra.filter(ImageFilter.GaussianBlur(9)))
+    lienzo.alpha_composite(objeto)
+    return lienzo
 
 
 def main():
-    logo = dibujar()
-    (ROOT / "docs" / "img").mkdir(parents=True, exist_ok=True)
-    (ROOT / "Media").mkdir(exist_ok=True)
-    logo.save(ROOT / "docs" / "img" / "logo.png")
-    pequeno = logo.resize((64, 64), Image.LANCZOS)
-    pequeno.save(ROOT / "Media" / "Icon.tga")
-    pequeno.save(ROOT / "Media" / "MinimapIcon.tga")
-    print("Iconos de ReagentBagFilter generados")
-    return 0
+    datos = recortar(ROOT / "tools" / "arte" / "icono.jpeg")
+    icono = reducir(datos)
+    for nombre in ("Icon.tga", "MinimapIcon.tga"):
+        destino = ROOT / "Media" / nombre
+        guardar_tga(icono, destino)
+        print(destino.relative_to(ROOT))
+    logo(datos).convert("RGB").save(ROOT / "docs" / "img" / "logo.png", optimize=True)
+    print("docs/img/logo.png")
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    main()
