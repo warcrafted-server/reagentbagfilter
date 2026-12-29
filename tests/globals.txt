@@ -2,3 +2,4 @@ C_Item
 GetCursorInfo
 ClearCursor
 ReagentBagFilterMinimapButton
+ReagentBagFilterExceptions

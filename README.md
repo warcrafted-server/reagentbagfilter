@@ -23,7 +23,8 @@ El mismo menú sale con un clic en el botón del minimapa. Todos los ajustes est
 
 - **General:** activar el filtro, traer materiales de las otras bolsas, que «Limpiar bolsas» no toque la bolsa de componentes, botón del minimapa y aviso de versión nueva.
 - **Materiales:** una casilla por tipo de material.
-- **Excepciones:** objetos que se guardan siempre o nunca. Arrastra un objeto a la casilla, o pulsa la casilla y haz Mayús + clic en objetos de tus bolsas. Mandan sobre el tipo de material.
+
+En **Excepciones** (en el menú de la bolsa, o con **Abrir lista** en las opciones) van los objetos que se guardan siempre o nunca. Es una ventana que convive con tus bolsas: arrastra un objeto a la casilla, o pulsa la casilla y haz Mayús + clic en objetos de tus bolsas. Mandan sobre el tipo de material.
 
 `/rbf`, `/rbf sort` y `/rbf toggle` son atajos. Los ajustes del filtro se guardan para cada personaje.
 

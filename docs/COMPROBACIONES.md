@@ -12,7 +12,7 @@ Pendiente de comprobar. Con una bolsa de componentes equipada y LuaGuard activo.
 - [ ] Saqueo fuera de combate: un material desmarcado que caiga en la bolsa sale solo.
 - [ ] Saqueo en combate: no se mueve nada hasta salir; luego sí.
 - [ ] Con las bolsas llenas y «Ordenar ahora», avisa de que no hay sitio y no insiste.
-- [ ] Opciones → Excepciones: arrastrar un objeto, Mayús + clic en otro, quitarlos con la X.
+- [ ] Menú → Excepciones (y Opciones → Abrir lista): la ventana convive con las bolsas; arrastrar un objeto, Mayús + clic en otro, quitarlos con la X.
 - [ ] «Guardar siempre» y «No guardar nunca» mandan sobre el tipo de material.
 - [ ] «Limpiar bolsas no la toca» coincide con la casilla del juego en el menú de la bolsa.
 - [ ] Botón del minimapa: clic izquierdo, menú; derecho, opciones; se arrastra.

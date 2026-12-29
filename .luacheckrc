@@ -25,4 +25,5 @@ read_globals = {
     "C_Container", "C_Item", "GetItemInfo", "GetItemInfoInstant", "GetItemSubClassInfo", "GetCursorInfo", "ClearCursor",
     "Menu", "MenuUtil", "MenuResponse", "Settings", "CreateSettingsButtonInitializer", "hooksecurefunc",
     "HandleModifiedItemClick", "IsShiftKeyDown", "IsControlKeyDown", "IsMetaKeyDown", "ChatFrameUtil", "StackSplitFrame", "Uniframe",
+    "SettingsPanel", "HideUIPanel", "UISpecialFrames", "ButtonFrameTemplate_HidePortrait", "ButtonFrameTemplate_HideButtonBar", "tinsert",
 }

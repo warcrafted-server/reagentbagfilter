@@ -10,12 +10,12 @@ Notas de cada versión en español e inglés. Formato [Keep a Changelog](https:/
 
 #### Added
 - First version. Choose from the reagent bag menu which materials it keeps: unchecked ones move to your other bags and checked ones move in.
-- Always keep and never keep lists, added by dragging or Shift-clicking items.
+- Always keep and never keep lists, in their own window next to your bags: add items by dragging or Shift-clicking.
 - Settings under Options → AddOns, minimap button and 12 languages.
 
 ### Español
 
 #### Añadido
 - Primera versión. Elige en el menú de la bolsa de componentes qué materiales guarda: los desmarcados pasan a tus otras bolsas y los marcados entran en ella.
-- Listas de objetos que se guardan siempre o nunca, añadidos arrastrando o con Mayús + clic.
+- Listas de objetos que se guardan siempre o nunca, en una ventana propia junto a tus bolsas: se añaden arrastrando o con Mayús + clic.
 - Ajustes en Opciones → AddOns, botón del minimapa y 12 idiomas.

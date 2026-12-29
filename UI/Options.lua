@@ -1,6 +1,7 @@
 local ADDON, NS = ...
 
--- Todo se ajusta en las opciones del juego: General, Materiales y Excepciones.
+-- Todo se ajusta en las opciones del juego, salvo las excepciones: necesitan las bolsas
+-- abiertas y las opciones no lo permiten, así que tienen ventana propia.
 local Options = {}
 NS.Options = Options
 NS.UI = NS.UI or {}
@@ -17,7 +18,16 @@ local function disableAutoSort() return Enum and Enum.BagSlotFlags and Enum.BagS
 
 function Options:About() NS.OpenWeb("ReagentBagFilter", "reagentbagfilter") end
 
+local window
+
+function Options:OpenExceptions()
+    if not window then return end
+    if SettingsPanel and SettingsPanel:IsShown() and not NS.InCombat() then HideUIPanel(SettingsPanel) end
+    window:Show()
+end
+
 function Options:Open(page)
+    if page == "exceptions" then return Options:OpenExceptions() end
     local category = categories[page or "main"]
     if not category then return end
     -- El juego prohíbe abrir sus opciones en combate.
@@ -45,6 +55,7 @@ local function general(category, layout)
             function() return C_Container.GetBagSlotFlag(NS.Mover.BagID(), flag) == true end,
             function(value) C_Container.SetBagSlotFlag(NS.Mover.BagID(), flag, value) end)
     end
+    button(layout, L.EXCEPTIONS, L.EXCEPTIONS_BUTTON, function() Options:OpenExceptions() end, L.EXCEPTIONS_TIP)
     button(layout, L.SORT_NOW, L.SORT_BUTTON, function() NS.Mover:Sort() end, L.SORT_TIP)
     checkbox(category, "minimap", L.MINIMAP, L.MINIMAP_TIP, true,
         function() return NS.MinimapShown() end, function(value) NS.SetMinimapShown(value) end)
@@ -80,13 +91,13 @@ local function column(panel, list, x, title)
     local data = { list = list, offset = 0, rows = {} }
 
     data.head = panel:CreateFontString(nil, "ARTWORK", "GameFontNormal")
-    data.head:SetPoint("TOPLEFT", x + 46, -92)
+    data.head:SetPoint("TOPLEFT", x + 46, -96)
     data.head:SetText(title)
 
     local slot = CreateFrame("Button", nil, panel)
     data.slot = slot
     slot:SetSize(38, 38)
-    slot:SetPoint("TOPLEFT", x, -80)
+    slot:SetPoint("TOPLEFT", x, -84)
     local empty = slot:CreateTexture(nil, "BACKGROUND")
     empty:SetAllPoints()
     empty:SetAtlas("bags-item-slot64")
@@ -119,7 +130,7 @@ local function column(panel, list, x, title)
     for index = 1, ROWS do
         local row = CreateFrame("Button", nil, panel)
         row:SetSize(280, ROW)
-        row:SetPoint("TOPLEFT", x, -126 - (index - 1) * ROW)
+        row:SetPoint("TOPLEFT", x, -132 - (index - 1) * ROW)
         row.icon = row:CreateTexture(nil, "ARTWORK")
         row.icon:SetSize(20, 20)
         row.icon:SetPoint("LEFT")
@@ -159,19 +170,31 @@ local function column(panel, list, x, title)
 end
 
 local function exceptions()
-    local panel = CreateFrame("Frame")
+    local panel = CreateFrame("Frame", "ReagentBagFilterExceptions", UIParent, "ButtonFrameTemplate")
     panel:Hide()
+    panel:SetSize(630, 402)
+    panel:SetPoint("CENTER", -160, 20)
+    panel:SetFrameStrata("HIGH")
+    panel:SetToplevel(true)
+    panel:SetClampedToScreen(true)
+    panel:SetMovable(true)
+    panel:EnableMouse(true)
+    panel:RegisterForDrag("LeftButton")
+    panel:SetScript("OnDragStart", panel.StartMoving)
+    panel:SetScript("OnDragStop", panel.StopMovingOrSizing)
+    ButtonFrameTemplate_HidePortrait(panel)
+    ButtonFrameTemplate_HideButtonBar(panel)
+    panel.Inset:SetPoint("TOPLEFT", 4, -70)
+    panel:SetTitle("ReagentBagFilter · " .. NS.L.EXCEPTIONS)
+    tinsert(UISpecialFrames, "ReagentBagFilterExceptions")
     panel.selected = "keep"
-    local head = panel:CreateFontString(nil, "ARTWORK", "GameFontHighlightHuge")
-    head:SetPoint("TOPLEFT", 10, -16)
-    head:SetText(NS.L.EXCEPTIONS)
     local help = panel:CreateFontString(nil, "ARTWORK", "GameFontHighlight")
-    help:SetPoint("TOPLEFT", 10, -46)
-    help:SetPoint("RIGHT", -10, 0)
+    help:SetPoint("TOPLEFT", 16, -30)
+    help:SetPoint("RIGHT", -16, 0)
     help:SetJustifyH("LEFT")
     help:SetText(NS.L.EXCEPTIONS_HELP)
 
-    local columns = { column(panel, "keep", 10, NS.L.KEEP_LIST), column(panel, "out", 320, NS.L.OUT_LIST) }
+    local columns = { column(panel, "keep", 16, NS.L.KEEP_LIST), column(panel, "out", 326, NS.L.OUT_LIST) }
     function panel:Refresh()
         for _, data in ipairs(columns) do data:Refresh(self.selected) end
     end
@@ -200,7 +223,7 @@ local function exceptions()
             end
         end)
     end
-    return panel
+    window = panel
 end
 
 local function build()
@@ -211,11 +234,10 @@ local function build()
     local sub = Settings.RegisterVerticalLayoutSubcategory(category, NS.L.MATERIALS)
     categories.materials = sub
     materials(sub)
-    categories.exceptions = Settings.RegisterCanvasLayoutSubcategory(category, exceptions(), NS.L.EXCEPTIONS)
     Settings.RegisterAddOnCategory(category)
 end
 
 NS.UI.Toggle = function() Options:Open() end
 NS.UI.OpenSettings = NS.UI.Toggle
 
-NS.Events:On("PLAYER_LOGIN", function() build() end)
+NS.Events:On("PLAYER_LOGIN", function() exceptions(); build() end)

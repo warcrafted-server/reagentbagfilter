@@ -36,7 +36,7 @@ Capturas que tiene que hacer el usuario en el juego:
 | Archivo | Qué se ve |
 |---|---|
 | `docs/img/reagentbagfilter-0.1.0-menu.png` | La bolsa de componentes con el menú y la lista de materiales abierta (principal) |
-| `docs/img/reagentbagfilter-0.1.0-excepciones.png` | Opciones → Excepciones con algún objeto en cada columna |
+| `docs/img/reagentbagfilter-0.1.0-excepciones.png` | La ventana de excepciones con algún objeto en cada columna |
 | `docs/img/reagentbagfilter-0.1.0-opciones.png` | Opciones → General |
 
 Con ellas se hacen las láminas de 1280×720 (`herramientas/laminas.py` de `addons-web`).

@@ -23,7 +23,8 @@ The same menu opens from the minimap button. All settings are under `Esc → Opt
 
 - **General:** enable the filter, bring materials from your other bags, keep Clean Up Bags away from the reagent bag, minimap button and new version notice.
 - **Materials:** one checkbox per material type.
-- **Exceptions:** items to always or never keep. Drag an item onto the square, or click the square and Shift-click items in your bags. Exceptions win over the material type.
+
+Under **Exceptions** (in the bag menu, or **Open list** in the options) go the items to always or never keep. It is a window that stays open with your bags: drag an item onto the square, or click the square and Shift-click items in your bags. Exceptions win over the material type.
 
 `/rbf`, `/rbf sort` and `/rbf toggle` are shortcuts. Filter settings are saved per character.
 
