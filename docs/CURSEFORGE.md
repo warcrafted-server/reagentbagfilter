@@ -65,7 +65,7 @@ Con ellas se hacen las láminas de 1280×720 (`herramientas/laminas.py` de `addo
 | Elemento | Estado |
 |---|---|
 | Nombre, resumen, descripción, categorías, licencia | redactados; el nombre no se ha comprobado en CurseForge |
-| Logo | hecho, pendiente de que lo apruebe el usuario |
+| Logo | hecho y aprobado |
 | Capturas y láminas | pendientes |
 | Página en la web | pendiente |
 | Project ID | pendiente (hay que crear el proyecto) |
