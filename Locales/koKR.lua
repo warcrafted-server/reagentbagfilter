@@ -51,6 +51,7 @@ NS.L._koKR = {
     EXCEPTIONS = "예외",
     EXCEPTIONS_BUTTON = "목록 열기",
     EXCEPTIONS_TIP = "항상 또는 절대 보관하지 않을 아이템입니다. 가방과 함께 창이 열려 있습니다.",
+    DROP_HERE = "여기로 아이템을 끌어 놓으세요",
     EXCEPTIONS_HELP = "아이템을 칸에 끌어다 놓거나, 칸을 클릭한 뒤 가방의 아이템을 Shift+클릭하세요. 예외는 재료 종류보다 우선합니다.",
     KEEP_LIST = "항상 보관",
     OUT_LIST = "보관 안 함",

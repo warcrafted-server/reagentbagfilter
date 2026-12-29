@@ -11,17 +11,17 @@ NS.Coming = {
     en = { "One-click profiles", "Limit per material", "Bank filter" },
 }
 
-local ROW, ROWS = 26, 10
+local ROW = 26
 local categories = {}
 
 local function disableAutoSort() return Enum and Enum.BagSlotFlags and Enum.BagSlotFlags.DisableAutoSort end
 
 function Options:About() NS.OpenWeb("ReagentBagFilter", "reagentbagfilter") end
 
-local window
+local window, exceptions
 
 function Options:OpenExceptions()
-    if not window then return end
+    if not window then exceptions() end
     if SettingsPanel and SettingsPanel:IsShown() and not NS.InCombat() then HideUIPanel(SettingsPanel) end
     window:Show()
 end
@@ -71,12 +71,12 @@ local function materials(category)
     end
 end
 
-local function itemText(itemID)
+local function itemInfo(itemID)
     local get = C_Item and C_Item.GetItemInfo or GetItemInfo
-    local name, link = get(itemID)
+    local name, _, quality = get(itemID)
     if not name and C_Item and C_Item.RequestLoadItemDataByID then C_Item.RequestLoadItemDataByID(itemID) end
     local icon = C_Item and C_Item.GetItemIconByID and C_Item.GetItemIconByID(itemID)
-    return link or name or ("#" .. itemID), icon
+    return name or ("#" .. itemID), icon or 134400, ITEM_QUALITY_COLORS and ITEM_QUALITY_COLORS[quality or 1]
 end
 
 local function itemTooltip(owner, itemID)
@@ -86,28 +86,56 @@ local function itemTooltip(owner, itemID)
     GameTooltip:Show()
 end
 
+-- Soltar sobre cualquier parte de la columna añade el objeto; sin nada en el ratón, solo la marca.
+local function accepts(frame, drop)
+    frame:EnableMouse(true)
+    frame:SetScript("OnMouseUp", drop)
+    frame:SetScript("OnReceiveDrag", drop)
+end
+
+local function buildRow(row, data, panel)
+    row:SetHighlightTexture("Interface\\QuestFrame\\UI-QuestTitleHighlight", "ADD")
+    row.stripe = row:CreateTexture(nil, "BACKGROUND")
+    row.stripe:SetAllPoints()
+    row.stripe:SetColorTexture(1, 1, 1, 0.05)
+    row.icon = row:CreateTexture(nil, "ARTWORK")
+    row.icon:SetSize(20, 20)
+    row.icon:SetPoint("LEFT", 3, 0)
+    row.border = row:CreateTexture(nil, "OVERLAY")
+    row.border:SetAllPoints(row.icon)
+    row.border:SetTexture("Interface\\Common\\WhiteIconFrame")
+    row.text = row:CreateFontString(nil, "ARTWORK", "GameFontHighlight")
+    row.text:SetPoint("LEFT", row.icon, "RIGHT", 8, 0)
+    row.text:SetPoint("RIGHT", -24, 0)
+    row.text:SetJustifyH("LEFT")
+    row.text:SetWordWrap(false)
+    row.remove = CreateFrame("Button", nil, row, "UIPanelCloseButtonNoScripts")
+    row.remove:SetSize(20, 20)
+    row.remove:SetPoint("RIGHT", -1, 0)
+    row.remove:SetScript("OnClick", function()
+        NS.Filter.RemoveException(data.list, row.itemID)
+        panel:Refresh()
+    end)
+    row:SetScript("OnClick", data.drop)
+    row:SetScript("OnReceiveDrag", data.drop)
+    row:SetScript("OnEnter", function(self) itemTooltip(self, self.itemID) end)
+    row:SetScript("OnLeave", function() GameTooltip:Hide() end)
+end
+
 -- Una columna: el hueco donde soltar el objeto y la lista debajo.
 local function column(panel, list, x, title)
-    local data = { list = list, offset = 0, rows = {} }
+    local data = { list = list }
+    local inset = CreateFrame("Frame", nil, panel, "InsetFrameTemplate")
+    inset:SetPoint("TOPLEFT", x, -68)
+    inset:SetPoint("BOTTOM", 0, 8)
+    inset:SetWidth(304)
 
-    data.head = panel:CreateFontString(nil, "ARTWORK", "GameFontNormal")
-    data.head:SetPoint("TOPLEFT", x + 46, -96)
-    data.head:SetText(title)
+    data.glow = inset:CreateTexture(nil, "BORDER")
+    data.glow:SetPoint("TOPLEFT", 3, -3)
+    data.glow:SetPoint("BOTTOMRIGHT", -3, 3)
+    data.glow:SetColorTexture(1, 0.82, 0, 0.08)
 
-    local slot = CreateFrame("Button", nil, panel)
-    data.slot = slot
-    slot:SetSize(38, 38)
-    slot:SetPoint("TOPLEFT", x, -84)
-    local empty = slot:CreateTexture(nil, "BACKGROUND")
-    empty:SetAllPoints()
-    empty:SetAtlas("bags-item-slot64")
-    slot:SetHighlightTexture("Interface\\Buttons\\ButtonHilight-Square", "ADD")
-    data.glow = slot:CreateTexture(nil, "OVERLAY")
-    data.glow:SetPoint("CENTER")
-    data.glow:SetSize(62, 62)
-    data.glow:SetTexture("Interface\\Buttons\\UI-ActionButton-Border")
-    data.glow:SetBlendMode("ADD")
-    local function drop()
+    data.drop = function()
         local kind, itemID = GetCursorInfo()
         if kind == "item" then
             ClearCursor()
@@ -116,8 +144,17 @@ local function column(panel, list, x, title)
         panel.selected = list
         panel:Refresh()
     end
-    slot:SetScript("OnClick", drop)
-    slot:SetScript("OnReceiveDrag", drop)
+    accepts(inset, data.drop)
+
+    local slot = CreateFrame("Button", nil, inset)
+    slot:SetSize(38, 38)
+    slot:SetPoint("TOPLEFT", 10, -10)
+    local empty = slot:CreateTexture(nil, "BACKGROUND")
+    empty:SetAllPoints()
+    empty:SetAtlas("bags-item-slot64")
+    slot:SetHighlightTexture("Interface\\Buttons\\ButtonHilight-Square", "ADD")
+    slot:SetScript("OnClick", data.drop)
+    slot:SetScript("OnReceiveDrag", data.drop)
     slot:SetScript("OnEnter", function(self)
         GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
         GameTooltip:AddLine(title, 1, 0.82, 0)
@@ -127,52 +164,57 @@ local function column(panel, list, x, title)
     end)
     slot:SetScript("OnLeave", function() GameTooltip:Hide() end)
 
-    for index = 1, ROWS do
-        local row = CreateFrame("Button", nil, panel)
-        row:SetSize(280, ROW)
-        row:SetPoint("TOPLEFT", x, -132 - (index - 1) * ROW)
-        row.icon = row:CreateTexture(nil, "ARTWORK")
-        row.icon:SetSize(20, 20)
-        row.icon:SetPoint("LEFT")
-        row.text = row:CreateFontString(nil, "ARTWORK", "GameFontHighlight")
-        row.text:SetPoint("LEFT", row.icon, "RIGHT", 6, 0)
-        row.text:SetPoint("RIGHT", -26, 0)
-        row.text:SetJustifyH("LEFT")
-        row.text:SetWordWrap(false)
-        row.remove = CreateFrame("Button", nil, row, "UIPanelCloseButtonNoScripts")
-        row.remove:SetSize(20, 20)
-        row.remove:SetPoint("RIGHT")
-        row.remove:SetScript("OnClick", function()
-            NS.Filter.RemoveException(list, row.itemID)
-            panel:Refresh()
-        end)
-        row:SetScript("OnEnter", function(self) itemTooltip(self, self.itemID) end)
-        row:SetScript("OnLeave", function() GameTooltip:Hide() end)
-        data.rows[index] = row
-    end
+    data.head = inset:CreateFontString(nil, "ARTWORK", "GameFontNormal")
+    data.head:SetPoint("LEFT", slot, "RIGHT", 10, 0)
+    data.head:SetPoint("RIGHT", -10, 0)
+    data.head:SetJustifyH("LEFT")
+    data.head:SetText(title)
+
+    local scrollBox = CreateFrame("Frame", nil, inset, "WowScrollBoxList")
+    scrollBox:SetPoint("TOPLEFT", 6, -56)
+    scrollBox:SetPoint("BOTTOMRIGHT", -22, 6)
+    accepts(scrollBox, data.drop)
+    local scrollBar = CreateFrame("EventFrame", nil, inset, "MinimalScrollBar")
+    scrollBar:SetPoint("TOPLEFT", scrollBox, "TOPRIGHT", 6, -2)
+    scrollBar:SetPoint("BOTTOMLEFT", scrollBox, "BOTTOMRIGHT", 6, 2)
+    scrollBar:SetHideIfUnscrollable(true)
+
+    data.empty = scrollBox:CreateFontString(nil, "ARTWORK", "GameFontDisable")
+    data.empty:SetPoint("CENTER")
+    data.empty:SetWidth(230)
+    data.empty:SetText(NS.L.DROP_HERE)
+
+    local view = CreateScrollBoxListLinearView()
+    view:SetElementExtent(ROW)
+    view:SetElementInitializer("Button", function(row, entry)
+        if not row.text then buildRow(row, data, panel) end
+        local name, icon, color = itemInfo(entry.itemID)
+        row.itemID = entry.itemID
+        row.stripe:SetShown(entry.index % 2 == 0)
+        row.icon:SetTexture(icon)
+        row.text:SetText(name)
+        local r, g, b = 1, 1, 1
+        if color then r, g, b = color.r, color.g, color.b end
+        row.text:SetTextColor(r, g, b)
+        row.border:SetVertexColor(r, g, b)
+    end)
+    ScrollUtil.InitScrollBoxListWithScrollBar(scrollBox, scrollBar, view)
 
     function data:Refresh(selected)
+        local provider = CreateDataProvider()
         local ids = NS.Filter.Exceptions(self.list)
-        self.offset = math.max(0, math.min(self.offset, #ids - ROWS))
-        for index, row in ipairs(self.rows) do
-            local itemID = ids[index + self.offset]
-            row.itemID = itemID
-            if itemID then
-                local text, icon = itemText(itemID)
-                row.text:SetText(text)
-                row.icon:SetTexture(icon or 134400)
-            end
-            row:SetShown(itemID ~= nil)
-        end
+        for index, itemID in ipairs(ids) do provider:Insert({ index = index, itemID = itemID }) end
+        scrollBox:SetDataProvider(provider, ScrollBoxConstants.RetainScrollPosition)
+        self.empty:SetShown(#ids == 0)
         self.glow:SetShown(selected == self.list)
     end
     return data
 end
 
-local function exceptions()
+function exceptions()
     local panel = CreateFrame("Frame", "ReagentBagFilterExceptions", UIParent, "ButtonFrameTemplate")
     panel:Hide()
-    panel:SetSize(630, 402)
+    panel:SetSize(630, 420)
     panel:SetPoint("CENTER", -160, 20)
     panel:SetFrameStrata("HIGH")
     panel:SetToplevel(true)
@@ -182,29 +224,22 @@ local function exceptions()
     panel:RegisterForDrag("LeftButton")
     panel:SetScript("OnDragStart", panel.StartMoving)
     panel:SetScript("OnDragStop", panel.StopMovingOrSizing)
-    ButtonFrameTemplate_HidePortrait(panel)
     ButtonFrameTemplate_HideButtonBar(panel)
-    panel.Inset:SetPoint("TOPLEFT", 4, -70)
+    panel.Inset:Hide()
+    panel:SetPortraitToAsset("Interface\\AddOns\\" .. ADDON .. "\\Media\\Icon")
     panel:SetTitle("ReagentBagFilter · " .. NS.L.EXCEPTIONS)
     tinsert(UISpecialFrames, "ReagentBagFilterExceptions")
     panel.selected = "keep"
-    local help = panel:CreateFontString(nil, "ARTWORK", "GameFontHighlight")
-    help:SetPoint("TOPLEFT", 16, -30)
+    local help = panel:CreateFontString(nil, "ARTWORK", "GameFontHighlightSmall")
+    help:SetPoint("TOPLEFT", 68, -32)
     help:SetPoint("RIGHT", -16, 0)
     help:SetJustifyH("LEFT")
     help:SetText(NS.L.EXCEPTIONS_HELP)
 
-    local columns = { column(panel, "keep", 16, NS.L.KEEP_LIST), column(panel, "out", 326, NS.L.OUT_LIST) }
+    local columns = { column(panel, "keep", 8, NS.L.KEEP_LIST), column(panel, "out", 318, NS.L.OUT_LIST) }
     function panel:Refresh()
         for _, data in ipairs(columns) do data:Refresh(self.selected) end
     end
-    panel:EnableMouseWheel(true)
-    panel:SetScript("OnMouseWheel", function(self, delta)
-        for _, data in ipairs(columns) do
-            if data.list == self.selected then data.offset = data.offset - delta end
-        end
-        self:Refresh()
-    end)
     panel:SetScript("OnShow", function(self) self:Refresh() end)
     panel:SetScript("OnEvent", function(self) if self:IsVisible() then self:Refresh() end end)
     panel:RegisterEvent("GET_ITEM_INFO_RECEIVED")
@@ -240,4 +275,4 @@ end
 NS.UI.Toggle = function() Options:Open() end
 NS.UI.OpenSettings = NS.UI.Toggle
 
-NS.Events:On("PLAYER_LOGIN", function() exceptions(); build() end)
+NS.Events:On("PLAYER_LOGIN", function() build() end)

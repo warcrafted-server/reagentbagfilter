@@ -51,6 +51,7 @@ NS.L._zhTW = {
     EXCEPTIONS = "例外",
     EXCEPTIONS_BUTTON = "開啟清單",
     EXCEPTIONS_TIP = "總是保留或從不保留的物品。此視窗可與背包同時開啟。",
+    DROP_HERE = "將物品拖曳到此處",
     EXCEPTIONS_HELP = "把物品拖到格子上，或點擊格子後按住 Shift 點擊背包中的物品。例外優先於材料類型。",
     KEEP_LIST = "總是保留",
     OUT_LIST = "從不保留",

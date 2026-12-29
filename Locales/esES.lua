@@ -50,6 +50,7 @@ NS.L._esES = {
     EXCEPTIONS = "Excepciones",
     EXCEPTIONS_BUTTON = "Abrir lista",
     EXCEPTIONS_TIP = "Objetos que se guardan siempre o nunca. La ventana convive con tus bolsas.",
+    DROP_HERE = "Arrastra aquí un objeto",
     EXCEPTIONS_HELP = "Arrastra un objeto a una casilla, o pulsa la casilla y haz Mayús + clic en objetos de tus bolsas. Las excepciones mandan sobre el tipo de material.",
     KEEP_LIST = "Guardar siempre",
     OUT_LIST = "No guardar nunca",

@@ -51,6 +51,7 @@ NS.L._deDE = {
     EXCEPTIONS = "Ausnahmen",
     EXCEPTIONS_BUTTON = "Liste öffnen",
     EXCEPTIONS_TIP = "Gegenstände, die immer oder nie behalten werden. Das Fenster bleibt neben den Taschen offen.",
+    DROP_HERE = "Zieht einen Gegenstand hierher",
     EXCEPTIONS_HELP = "Ziehe einen Gegenstand auf ein Feld, oder klicke das Feld an und dann mit Umschalt auf Gegenstände in deinen Taschen. Ausnahmen haben Vorrang vor der Materialart.",
     KEEP_LIST = "Immer behalten",
     OUT_LIST = "Nie behalten",

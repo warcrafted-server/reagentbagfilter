@@ -50,6 +50,7 @@ NS.L._enUS = {
     EXCEPTIONS = "Exceptions",
     EXCEPTIONS_BUTTON = "Open list",
     EXCEPTIONS_TIP = "Items to always or never keep. The window stays open with your bags.",
+    DROP_HERE = "Drag an item here",
     EXCEPTIONS_HELP = "Drag an item onto a square, or click a square and then Shift-click items in your bags. Exceptions win over the material type.",
     KEEP_LIST = "Always keep",
     OUT_LIST = "Never keep",

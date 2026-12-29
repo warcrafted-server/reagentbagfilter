@@ -51,6 +51,7 @@ NS.L._itIT = {
     EXCEPTIONS = "Eccezioni",
     EXCEPTIONS_BUTTON = "Apri elenco",
     EXCEPTIONS_TIP = "Oggetti da tenere sempre o mai. La finestra resta aperta insieme alle borse.",
+    DROP_HERE = "Trascina qui un oggetto",
     EXCEPTIONS_HELP = "Trascina un oggetto su una casella, oppure clicca la casella e poi Maiusc + clic sugli oggetti delle borse. Le eccezioni prevalgono sul tipo di materiale.",
     KEEP_LIST = "Tieni sempre",
     OUT_LIST = "Non tenere mai",

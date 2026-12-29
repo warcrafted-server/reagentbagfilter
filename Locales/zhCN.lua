@@ -51,6 +51,7 @@ NS.L._zhCN = {
     EXCEPTIONS = "例外",
     EXCEPTIONS_BUTTON = "打开列表",
     EXCEPTIONS_TIP = "总是保留或从不保留的物品。此窗口可与背包同时打开。",
+    DROP_HERE = "将物品拖到此处",
     EXCEPTIONS_HELP = "把物品拖到格子上，或点击格子后按住 Shift 点击背包中的物品。例外优先于材料类型。",
     KEEP_LIST = "总是保留",
     OUT_LIST = "从不保留",

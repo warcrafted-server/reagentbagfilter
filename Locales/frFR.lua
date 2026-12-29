@@ -51,6 +51,7 @@ NS.L._frFR = {
     EXCEPTIONS = "Exceptions",
     EXCEPTIONS_BUTTON = "Ouvrir la liste",
     EXCEPTIONS_TIP = "Objets à toujours ou ne jamais garder. La fenêtre reste ouverte avec vos sacs.",
+    DROP_HERE = "Faites glisser un objet ici",
     EXCEPTIONS_HELP = "Faites glisser un objet sur une case, ou cliquez sur la case puis Maj + clic sur des objets de vos sacs. Les exceptions passent avant le type de matériau.",
     KEEP_LIST = "Toujours garder",
     OUT_LIST = "Ne jamais garder",

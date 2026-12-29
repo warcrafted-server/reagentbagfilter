@@ -51,6 +51,7 @@ NS.L._ptBR = {
     EXCEPTIONS = "Exceções",
     EXCEPTIONS_BUTTON = "Abrir lista",
     EXCEPTIONS_TIP = "Itens para sempre ou nunca guardar. A janela fica aberta junto com as bolsas.",
+    DROP_HERE = "Arraste um item aqui",
     EXCEPTIONS_HELP = "Arraste um item para um quadrado, ou clique no quadrado e depois Shift + clique em itens das bolsas. As exceções valem mais que o tipo de material.",
     KEEP_LIST = "Guardar sempre",
     OUT_LIST = "Nunca guardar",
