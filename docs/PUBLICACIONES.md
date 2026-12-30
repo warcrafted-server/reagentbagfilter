@@ -4,4 +4,4 @@ Cada versión corresponde a un commit. Para publicarla, se crea el tag `vX.Y.Z` 
 
 | Versión | Commit | Qué trae | Probada en el juego | Publicada |
 |---|---|---|---|---|
-| 0.1.0 | pendiente | Primera versión: filtro de la bolsa de componentes | no | no |
+| 0.1.0 | 613b998 | Primera versión: filtro de la bolsa de componentes | no | no |
