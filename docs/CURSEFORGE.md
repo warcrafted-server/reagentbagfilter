@@ -41,6 +41,13 @@ Capturas que tiene que hacer el usuario en el juego:
 
 Con ellas se hacen las láminas de 1280×720 (`herramientas/laminas.py` de `addons-web`).
 
+Galería, en este orden, desde `addons-web/curseforge/reagentbagfilter/`:
+
+| Archivo | Título |
+|---|---|
+| `reagentbagfilter-1.jpg` | `Pick the materials your reagent bag keeps` |
+| `reagentbagfilter-2.jpg` | `Always keep and never keep lists` |
+
 ## 5. Primera subida paso a paso (solo una vez)
 
 1. **Crear el proyecto**: en el Author Portal de CurseForge (*Create a project*), juego **World of Warcraft**, tipo **Addons**. Rellena nombre, resumen (§2), descripción (§3), categorías, licencia y logo (§1). Deja el proyecto sin publicar hasta subir el primer archivo.
@@ -66,8 +73,8 @@ Con ellas se hacen las láminas de 1280×720 (`herramientas/laminas.py` de `addo
 |---|---|
 | Nombre, resumen, descripción, categorías, licencia | redactados; el nombre no se ha comprobado en CurseForge |
 | Logo | hecho y aprobado |
-| Capturas y láminas | pendientes |
-| Página en la web | pendiente |
+| Capturas y láminas | hechas (la de opciones, solo en español y sin lámina) |
+| Página en la web | preparada (web 0.49.0), sin desplegar |
 | Project ID | 1920324 (proyecto creado) |
 | `CF_API_KEY` | creado como secreto de GitHub |
-| Remoto de GitHub y primer push | pendiente (necesita aprobación) |
+| Remoto de GitHub y primer push | hechos |

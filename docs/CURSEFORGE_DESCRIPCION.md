@@ -1,10 +1,16 @@
 # ReagentBagFilter
 
+![ReagentBagFilter](https://campfire.techmarc.es/curseforge/reagentbagfilter-portada-en.jpg)
+
 **Your reagent bag, only with the materials you want.**
 
 - Click the bag portrait and check what it keeps: cloth, leather, metal and stone, herbs and more.
 - Unchecked materials move to your other bags; checked ones move in.
 - Always keep and never keep lists: just drag the item.
+
+![Materials menu](https://campfire.techmarc.es/curseforge/reagentbagfilter-menu-en.jpg)
+
+![Exceptions](https://campfire.techmarc.es/curseforge/reagentbagfilter-excepciones-en.jpg)
 
 ## Start in a minute
 
@@ -16,11 +22,17 @@ Exclusive to **WoW Forever**.
 
 # ReagentBagFilter (español)
 
+![ReagentBagFilter](https://campfire.techmarc.es/curseforge/reagentbagfilter-portada-es.jpg)
+
 **Tu bolsa de componentes, solo con los materiales que quieras.**
 
 - Pulsa el retrato de la bolsa y marca lo que guarda: tela, cuero, metal y piedra, hierbas y más.
 - Los materiales desmarcados pasan a tus otras bolsas; los marcados entran en ella.
 - Listas de «guardar siempre» y «no guardar nunca»: basta con arrastrar el objeto.
+
+![Menú de materiales](https://campfire.techmarc.es/curseforge/reagentbagfilter-menu-es.jpg)
+
+![Excepciones](https://campfire.techmarc.es/curseforge/reagentbagfilter-excepciones-es.jpg)
 
 ## Empieza en un minuto
 
