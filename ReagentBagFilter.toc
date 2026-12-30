@@ -15,7 +15,7 @@
 ## Author: WarCrafted
 ## Category: Campfire Addons
 ## Version: 0.1.0
-## X-Curse-Project-ID: 0
+## X-Curse-Project-ID: 1920324
 ## X-Website: https://github.com/warcrafted-server/reagentbagfilter
 ## SavedVariables: ReagentBagFilterDB
 ## SavedVariablesPerCharacter: ReagentBagFilterCharDB

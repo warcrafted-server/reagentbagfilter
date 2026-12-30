@@ -17,7 +17,7 @@ Todo lo que hay que rellenar en CurseForge, listo para copiar.
 | Issues | las del propio CurseForge |
 | Website (Social links) | `https://campfire.techmarc.es` |
 | Donaciones | `https://buymeacoffee.com/campfireaddons` |
-| Project ID | pendiente: va en `## X-Curse-Project-ID` del `.toc` |
+| Project ID | 1920324 |
 
 ## 2. Resumen (Summary)
 
@@ -68,6 +68,6 @@ Con ellas se hacen las láminas de 1280×720 (`herramientas/laminas.py` de `addo
 | Logo | hecho y aprobado |
 | Capturas y láminas | pendientes |
 | Página en la web | pendiente |
-| Project ID | pendiente (hay que crear el proyecto) |
-| `CF_API_KEY` | pendiente (secreto de GitHub, lo crea el usuario) |
+| Project ID | 1920324 (proyecto creado) |
+| `CF_API_KEY` | creado como secreto de GitHub |
 | Remoto de GitHub y primer push | pendiente (necesita aprobación) |
